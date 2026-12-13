@@ -36,14 +36,16 @@ Visit my portfolio at: **[shabarishdevops-svg.github.io](https://shabarishdevops
 - Node.js (v16 or higher)
 - Yarn package manager
 
+The Create React App project lives in `frontend/`. `src/` and `public/` have to sit next to `package.json`, which is why the app is not built from the repository root.
+
 ### Installation
 
 ```bash
 # Clone the repository
 git clone https://github.com/shabarishdevops-svg/shabarishdevops-svg.github.io.git
 
-# Navigate to the directory
-cd shabarishdevops-svg.github.io
+# Navigate to the app
+cd shabarishdevops-svg.github.io/frontend
 
 # Install dependencies
 yarn install
@@ -57,23 +59,26 @@ The site will open at `http://localhost:3000`
 ### Build for Production
 
 ```bash
-# Create optimized production build
+cd frontend
 yarn build
 ```
 
-The build files will be in the `build/` directory.
+The build files will be in `frontend/build/`.
 
 ## 📦 Deployment
 
-This site is deployed using GitHub Pages. To deploy updates:
+Pushes to `main` run `.github/workflows/deploy.yml`. That workflow installs and builds `frontend/`, then publishes `frontend/build` with GitHub Pages.
 
-```bash
-# Install gh-pages (first time only)
-yarn add --dev gh-pages
+### One-time setting
 
-# Deploy to GitHub Pages
-yarn deploy
-```
+Pages is still set to publish the `main` branch folder `/`. That serves this README, because the repository root has no `index.html`. After this workflow is on `main`:
+
+1. Open the repository **Settings**.
+2. Open **Pages**.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions** (not "Deploy from a branch").
+4. If the **Deploy site** workflow did not run after the merge, open **Actions**, select **Deploy site**, and click **Run workflow**.
+
+The site is then served at [https://shabarishdevops-svg.github.io](https://shabarishdevops-svg.github.io). Leave the source on GitHub Actions. Switching it back to the `main` branch publishes the README again.
 
 ## 🎨 Customization
 
@@ -87,14 +92,14 @@ The portfolio uses a professional dark theme with the following colors:
 - **Text Primary:** `#ffffff` (White)
 - **Text Secondary:** `#a1a1aa` (Gray)
 
-To customize, edit the CSS files in `/src/components/`
+To customize, edit the CSS files in `frontend/src/components/`.
 
 ### Content Updates
 
-- **Personal Info:** Edit `/src/components/Hero.jsx`
-- **About Section:** Edit `/src/components/About.jsx`
-- **Skills:** Edit `/src/components/Skills.jsx`
-- **Contact Info:** Edit `/src/components/Contact.jsx`
+- **Personal Info:** Edit `frontend/src/components/Hero.jsx`
+- **About Section:** Edit `frontend/src/components/About.jsx`
+- **Skills:** Edit `frontend/src/components/Skills.jsx`
+- **Contact Info:** Edit `frontend/src/components/Contact.jsx`
 
 ## 📱 Browser Support
 
